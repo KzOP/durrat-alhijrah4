@@ -33,6 +33,10 @@ export function isStoredVideoUrl(value?: string) {
   return Boolean(value && /^https?:\/\//i.test(value.trim()));
 }
 
+export function isDuplicateSerial(properties: { id: string; serial_number?: number }[], serialNumber: number, currentId?: string) {
+  return properties.some((property) => property.id !== currentId && property.serial_number === serialNumber);
+}
+
 export function isLandPropertyType(propertyType: string) {
   return propertyType.trim().startsWith('أرض');
 }

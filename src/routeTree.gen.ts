@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicSendLandTelegramRouteImport } from './routes/api/public/send-land-telegram'
 import { Route as ApiPublicTelegramNotifyRouteImport } from './routes/api/public/telegram-notify'
 
 const IndexRoute = IndexRouteImport.update({
@@ -17,6 +18,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSendLandTelegramRoute =
+  ApiPublicSendLandTelegramRouteImport.update({
+    id: '/api/public/send-land-telegram',
+    path: '/api/public/send-land-telegram',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicTelegramNotifyRoute = ApiPublicTelegramNotifyRouteImport.update({
   id: '/api/public/telegram-notify',
   path: '/api/public/telegram-notify',
@@ -25,27 +32,36 @@ const ApiPublicTelegramNotifyRoute = ApiPublicTelegramNotifyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/send-land-telegram': typeof ApiPublicSendLandTelegramRoute
   '/api/public/telegram-notify': typeof ApiPublicTelegramNotifyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/send-land-telegram': typeof ApiPublicSendLandTelegramRoute
   '/api/public/telegram-notify': typeof ApiPublicTelegramNotifyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/send-land-telegram': typeof ApiPublicSendLandTelegramRoute
   '/api/public/telegram-notify': typeof ApiPublicTelegramNotifyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/telegram-notify'
+  fullPaths:
+    '/' | '/api/public/send-land-telegram' | '/api/public/telegram-notify'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/telegram-notify'
-  id: '__root__' | '/' | '/api/public/telegram-notify'
+  to: '/' | '/api/public/send-land-telegram' | '/api/public/telegram-notify'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/send-land-telegram'
+    | '/api/public/telegram-notify'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicSendLandTelegramRoute: typeof ApiPublicSendLandTelegramRoute
   ApiPublicTelegramNotifyRoute: typeof ApiPublicTelegramNotifyRoute
 }
 
@@ -56,6 +72,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/send-land-telegram': {
+      id: '/api/public/send-land-telegram'
+      path: '/api/public/send-land-telegram'
+      fullPath: '/api/public/send-land-telegram'
+      preLoaderRoute: typeof ApiPublicSendLandTelegramRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/telegram-notify': {
@@ -70,6 +93,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicSendLandTelegramRoute: ApiPublicSendLandTelegramRoute,
   ApiPublicTelegramNotifyRoute: ApiPublicTelegramNotifyRoute,
 }
 export const routeTree = rootRouteImport

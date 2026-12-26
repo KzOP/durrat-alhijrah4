@@ -15,7 +15,7 @@ describe('Telegram album delivery', () => {
   });
   it('sends up to 39 real images in valid groups and captions only the first cover', async () => {
     const photos = Array.from({ length: 39 }, (_, index) => `https://example.com/photo-${index + 1}.jpg`);
-    const fetchMock = vi.fn().mockResolvedValue(Response.json({ ok: true }));
+    const fetchMock = vi.fn(async () => Response.json({ ok: true }));
     vi.stubGlobal('fetch', fetchMock);
 
     await deliverListing('test-token', '@test', photos, caption);
